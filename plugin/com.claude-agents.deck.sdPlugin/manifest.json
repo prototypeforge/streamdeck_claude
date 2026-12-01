@@ -1,6 +1,6 @@
 {
   "Name": "Claude Agents",
-  "Version": "1.0.0.0",
+  "Version": "0.7.0.0",
   "Author": "Bartosz Sroka",
   "Description": "Shows running Claude agents on your keys and focuses the Claude desktop app.",
   "UUID": "com.claude-agents.deck",

@@ -42,7 +42,7 @@ waiting for permission, finished, and the overflow key.*
 
 ### Option 1: prebuilt package
 
-1. Download `ClaudeAgents-StreamDeck.zip` from the [Releases](../../releases) page.
+1. Download the latest `ClaudeAgents-StreamDeck-<version>.zip` from the [Releases](../../releases) page.
 2. Right-click the zip, choose **Properties**, tick **Unblock**, then unzip it anywhere.
    (The plugin is not code-signed, so Windows would otherwise warn about it.)
 3. Double-click **`Install.cmd`**.
@@ -58,8 +58,8 @@ with Windows.
 From PowerShell on Windows:
 
 ```powershell
-git clone https://github.com/<you>/<repo>.git
-cd <repo>
+git clone https://github.com/prototypeforge/streamdeck_claude.git
+cd streamdeck_claude
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 
@@ -132,7 +132,7 @@ The plugin logs to `%USERPROFILE%\.claude-streamdeck\plugin.log`.
 | --- | --- |
 | `powershell -ExecutionPolicy Bypass -File build.ps1` | Compiles to `%TEMP%\claude-agents-build` and prints the folder. |
 | `ClaudeAgents.exe --preview out.png` | Renders the sheet of all key states shown above, no device needed. |
-| `./package.sh` (WSL) | Builds `dist/ClaudeAgents-StreamDeck.zip` for a release. |
+| `./package.sh` (WSL) | Builds `dist/ClaudeAgents-StreamDeck-<version>.zip` for a release; the version comes from `manifest.json`. |
 | `python3 tools/gen_logo.py icon.svg > src/Logo.cs` | Regenerates the logo outline from an SVG. |
 
 The code targets .NET Framework 4.x and C# 5, so that the compiler built into every Windows
