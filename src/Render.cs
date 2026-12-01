@@ -63,7 +63,7 @@ namespace ClaudeAgents
             return p;
         }
 
-        static GraphicsPath Rounded(float x, float y, float w, float h, float r)
+        internal static GraphicsPath Rounded(float x, float y, float w, float h, float r)
         {
             var p = new GraphicsPath();
             float d = 2 * r;

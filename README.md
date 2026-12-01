@@ -15,7 +15,7 @@
 
 <br>
 
-<img src="docs/keys.png" width="820" alt="Stream Deck keys: idle, working session, working subagent, waiting, finished, overflow">
+<img src="docs/demo-xl.gif" width="820" alt="Animation: Claude agents starting, working, waiting and finishing on a Stream Deck XL">
 
 </div>
 
@@ -40,6 +40,8 @@ Works with Claude Code in the **Claude desktop app** and in a **terminal**, for 
 
 ### Key states
 
+<img src="docs/keys.png" width="820" alt="Stream Deck keys: idle, working session, working subagent, waiting, finished, overflow">
+
 | Key | Meaning |
 | --- | --- |
 | Claude logo | No agent is active. Spare keys show a dimmed logo. |
@@ -47,6 +49,13 @@ Works with Claude Code in the **Claude desktop app** and in a **terminal**, for 
 | Amber, blinking, `!` badge | The agent is waiting for a permission answer. |
 | Green with a check mark | The agent has finished. Stays green until you press it or send a new prompt. |
 | `+N more` | There are more agents than keys. |
+
+### On a smaller deck
+
+The same session on a 15-key Stream Deck with five keys reserved. When there are more agents than
+keys, the last key counts the rest.
+
+<img src="docs/demo-mk2.gif" width="560" alt="Animation: the same agents on a 15-key Stream Deck, with an overflow key">
 
 <details>
 <summary>Every state, frame by frame</summary>
@@ -170,6 +179,8 @@ The plugin writes a log to `%USERPROFILE%\.claude-streamdeck\plugin.log`.
 | `powershell -ExecutionPolicy Bypass -File build.ps1` | Compiles to `%TEMP%\claude-agents-build` and prints the folder. |
 | `ClaudeAgents.exe --preview out.png` | Renders the sheet of all key states, no device needed. |
 | `ClaudeAgents.exe --strip out.png` | Renders the row of keys at the top of this page. |
+| `ClaudeAgents.exe --demo frames 8 4 8` | Renders frames of a simulated deck (columns, rows, keys used) playing a scripted scenario. |
+| `python3 tools/make_gif.py frames docs/demo-xl.gif 900` | Turns those frames into an animation like the ones on this page (needs Pillow). |
 | `./package.sh` (WSL) | Builds `dist/ClaudeAgents-StreamDeck-<version>.zip`; the version comes from `manifest.json`. |
 | `python3 tools/gen_logo.py icon.svg > src/Logo.cs` | Regenerates the key logo outline from an SVG. |
 
