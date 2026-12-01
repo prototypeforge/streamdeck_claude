@@ -18,7 +18,7 @@ mkdir -p "$out/$pkg/hooks"
 cp -r "$stage" "$out/$pkg/$name"
 cp "$root/install.ps1" "$out/$pkg/"
 cp "$root/hooks/streamdeck-hook.sh" "$root/hooks/install-hooks.sh" "$out/$pkg/hooks/"
-cp "$root/preview.png" "$out/$pkg/"
+cp "$root/docs/states.png" "$out/$pkg/preview.png"
 printf '@echo off\r\npowershell -NoProfile -ExecutionPolicy Bypass -File "%%~dp0install.ps1"\r\necho.\r\npause\r\n' > "$out/$pkg/Install.cmd"
 printf '@echo off\r\npowershell -NoProfile -ExecutionPolicy Bypass -File "%%~dp0install.ps1" -Uninstall\r\necho.\r\npause\r\n' > "$out/$pkg/Uninstall.cmd"
 sed -e "s/__VER__/$ver/" -e 's/$/\r/' > "$out/$pkg/README.txt" <<'EOF'

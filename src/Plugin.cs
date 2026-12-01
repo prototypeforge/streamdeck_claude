@@ -58,6 +58,7 @@ namespace ClaudeAgents
 
             if (args.Length >= 2 && args[0] == "--assets") { Render.WriteAssets(args[1]); return 0; }
             if (args.Length >= 2 && args[0] == "--preview") { Render.WritePreview(args[1]); return 0; }
+            if (args.Length >= 2 && args[0] == "--strip") { Render.WriteStrip(args[1]); return 0; }
             if (args.Length >= 1 && args[0] == "--focus") { Focus.Activate(); return 0; }
 
             string port = null, uuid = null, reg = null;

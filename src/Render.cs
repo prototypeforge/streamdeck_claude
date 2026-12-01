@@ -420,6 +420,41 @@ namespace ClaudeAgents
             SaveGlyph(40, Path.Combine(dir, "action@2x.png"));
         }
 
+        /// <summary>One row of representative keys with rounded corners on a transparent background (README image).</summary>
+        public static void WriteStrip(string path)
+        {
+            var tiles = new[]
+            {
+                new Tile { Kind = TileKind.Logo },
+                new Tile { Kind = TileKind.Agent, State = St.Working, Name = "Refactor checkout flow" },
+                new Tile { Kind = TileKind.Agent, State = St.Working, Name = "Explore", Sub = "checkout", Detail = "Read 0:42", IsSub = true },
+                new Tile { Kind = TileKind.Agent, State = St.Waiting, Name = "Docker compose" },
+                new Tile { Kind = TileKind.Agent, State = St.Done, Name = "Fix login bug in the auth module", Since = -100000 },
+                new Tile { Kind = TileKind.More, More = 3 },
+            };
+            long[] times = { 0, 420, 1050, 480, 0, 0 };
+            const int gap = 14;
+            using (var sheet = new Bitmap(tiles.Length * S + (tiles.Length - 1) * gap, S, PixelFormat.Format32bppArgb))
+            {
+                using (var g = Graphics.FromImage(sheet))
+                {
+                    g.SmoothingMode = SmoothingMode.AntiAlias;
+                    g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                    for (int i = 0; i < tiles.Length; i++)
+                        using (var b = Draw(tiles[i], times[i]))
+                        using (var brush = new TextureBrush(b))
+                        using (var key = Rounded(0, 0, S, S, 20))
+                        {
+                            var saved = g.Save();
+                            g.TranslateTransform(i * (S + gap), 0);
+                            g.FillPath(brush, key);
+                            g.Restore(saved);
+                        }
+                }
+                sheet.Save(path, ImageFormat.Png);
+            }
+        }
+
         /// <summary>Contact sheet of every tile state, for checking the look without a device.</summary>
         public static void WritePreview(string path)
         {

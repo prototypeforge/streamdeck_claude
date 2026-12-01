@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Claude Agents for Stream Deck logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B2927"/>
+      <stop offset="1" stop-color="#141312"/>
+    </linearGradient>
+    <linearGradient id="done" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1C6A42"/>
+      <stop offset="1" stop-color="#0C3320"/>
+    </linearGradient>
+  </defs>
+  <!-- the deck -->
+  <rect width="256" height="256" rx="58" fill="url(#bg)"/>
+  <!-- key 1: an agent at work, with the comet running round the key -->
+  <rect x="30" y="30" width="90" height="90" rx="22" fill="#33261F"/>
+  <rect x="30" y="30" width="90" height="90" rx="22" fill="none" stroke="#D97757" stroke-opacity=".28" stroke-width="5"/>
+  <rect x="30" y="30" width="90" height="90" rx="22" fill="none" stroke="#F0A183" stroke-width="7" stroke-linecap="round" stroke-dasharray="118 400" stroke-dashoffset="-6"/>
+  <path d="M75 49 Q75 75 101 75 Q75 75 75 101 Q75 75 49 75 Q75 75 75 49Z" fill="#D97757"/>
+  <!-- key 2: an agent that has finished -->
+  <rect x="136" y="30" width="90" height="90" rx="22" fill="url(#done)" stroke="#3DDC84" stroke-width="6"/>
+  <path d="M160 76 L175 91 L203 60" fill="none" stroke="#F4F1E8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- key 3: an agent waiting for you -->
+  <rect x="30" y="136" width="90" height="90" rx="22" fill="#33270F" stroke="#F5B83D" stroke-width="6"/>
+  <path d="M75 158 V186" stroke="#F5B83D" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="75" cy="204" r="6.5" fill="#F5B83D"/>
+  <!-- key 4: a free key -->
+  <rect x="136" y="136" width="90" height="90" rx="22" fill="#211F1E"/>
+  <path d="M181 159 Q181 181 203 181 Q181 181 181 203 Q181 181 159 181 Q181 181 181 159Z" fill="#D97757" fill-opacity=".3"/>
+</svg>

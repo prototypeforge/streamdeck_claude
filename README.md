@@ -1,61 +1,82 @@
+<div align="center">
+
+<img src="docs/logo.svg" width="120" alt="Claude Agents for Stream Deck logo">
+
 # Claude Agents for Stream Deck
 
-See what your Claude agents are doing without looking at the window. This Stream Deck plugin for
-Windows puts every running Claude Code agent on its own key: it spins while the agent works, turns
-amber when it needs you, and lights up green when it is finished. Press a key to jump to that agent.
+**See what your Claude Code agents are doing, without looking at the window.**
 
-Works with Claude Code in the **Claude desktop app** and in a **terminal**, on Windows and in WSL.
+[![Release](https://img.shields.io/github/v/release/prototypeforge/streamdeck_claude?color=D97757)](https://github.com/prototypeforge/streamdeck_claude/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3DDC84.svg)](LICENSE)
+![Platform: Windows](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4)
+![Stream Deck 6.5+](https://img.shields.io/badge/Stream%20Deck-6.5%2B-1F1F1F)
 
-![All key states](preview.png)
+[Install](#install) · [Usage](#usage) · [How it works](#how-it-works) · [Troubleshooting](#troubleshooting) · [Development](#development)
 
-*Each row is one key state over time: idle logo, unused slot, working session, working subagents,
-waiting for permission, finished, and the overflow key.*
+<br>
+
+<img src="docs/keys.png" width="820" alt="Stream Deck keys: idle, working session, working subagent, waiting, finished, overflow">
+
+</div>
+
+<br>
+
+Every running Claude Code agent gets its own Stream Deck key. The key spins while the agent works,
+turns amber when it needs you, and lights up green when it is finished. Press it to jump straight
+to that agent.
+
+Works with Claude Code in the **Claude desktop app** and in a **terminal**, for sessions on
+**Windows** and in **WSL**.
 
 ## Features
 
-- **One key per agent.** Put the action on as many keys as you like; they fill up left to right as
-  agents start, and free up as they finish.
-- **Live state.**
-  | Key | Meaning |
-  | --- | --- |
-  | Claude logo | No agent is active. Unused keys show a dimmed logo. |
-  | Spinning logo, comet around the border | The agent is working. |
-  | Amber, blinking, `!` badge | The agent is waiting for a permission answer. |
-  | Green with a check mark | The agent has finished. Stays green until you press it or send a new prompt. |
-  | `+N more` | More agents than keys. |
-- **Subagents get their own key**, showing the agent type, the last tool it used and its running
-  time (`Explore` / `Read 0:42`). A finished subagent stays green for 6 seconds, then frees its key.
-- **Short, readable labels.** A session is labelled with the keywords of its title
-  (`Fix login bug` / `auth module`), never a cut-off sentence. Until a session has a title it just says `Claude`.
-- **Press to focus.** A desktop-app session brings up the Claude app (restoring or launching it if
-  needed); a terminal session brings up its terminal window.
-- **No runtime, no network.** A single small native exe; agent state travels through local files.
+- 🎛️ **One key per agent** – put the action on as many keys as you like. They fill up as agents
+  start and free up as they finish.
+- 🚦 **Live state at a glance** – working, waiting for permission, finished.
+- 🧩 **Subagents included** – each gets its own key with its type, last tool and running time.
+- 🏷️ **Readable labels** – short keywords from the session title, never a cut-off sentence.
+- 🎯 **Press to focus** – jumps to the Claude desktop app, or to the terminal a console session runs in.
+- 🪶 **Tiny and private** – one small native exe, no runtime to install, no network connections.
+
+### Key states
+
+| Key | Meaning |
+| --- | --- |
+| Claude logo | No agent is active. Spare keys show a dimmed logo. |
+| Spinning logo, comet around the border | The agent is working. |
+| Amber, blinking, `!` badge | The agent is waiting for a permission answer. |
+| Green with a check mark | The agent has finished. Stays green until you press it or send a new prompt. |
+| `+N more` | There are more agents than keys. |
+
+<details>
+<summary>Every state, frame by frame</summary>
+<br>
+<img src="docs/states.png" width="620" alt="All key states over time">
+</details>
 
 ## Requirements
 
 - Windows 10 or 11
 - [Stream Deck](https://www.elgato.com/downloads) app 6.5 or newer
 - [Claude Code](https://claude.com/claude-code), in the Claude desktop app and/or a terminal
-- For Claude sessions inside WSL: `python3` in the distro (only used by the installer)
+- For Claude sessions inside WSL: `python3` in the distro (used only by the installer)
 
 ## Install
 
-### Option 1: prebuilt package
+### Prebuilt package (recommended)
 
-1. Download the latest `ClaudeAgents-StreamDeck-<version>.zip` from the [Releases](../../releases) page.
-2. Right-click the zip, choose **Properties**, tick **Unblock**, then unzip it anywhere.
-   (The plugin is not code-signed, so Windows would otherwise warn about it.)
+1. Download the latest `ClaudeAgents-StreamDeck-<version>.zip` from
+   [Releases](https://github.com/prototypeforge/streamdeck_claude/releases/latest).
+2. Right-click the zip → **Properties** → tick **Unblock**, then unzip it anywhere.
+   The plugin is not code-signed, so Windows would otherwise warn about it.
 3. Double-click **`Install.cmd`**.
 4. Restart any Claude sessions that are already open.
 5. In the Stream Deck app, open the **Claude Agents** category and drag **Claude Agent** onto as
    many keys as you want agents shown.
 
-### Option 2: from source
+### From source
 
-Nothing to download besides this repository: the plugin is compiled with the C# compiler that ships
-with Windows.
-
-From PowerShell on Windows:
+There is nothing to install first: the plugin is compiled with the C# compiler that ships with Windows.
 
 ```powershell
 git clone https://github.com/prototypeforge/streamdeck_claude.git
@@ -63,94 +84,127 @@ cd streamdeck_claude
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 
-Or from a clone inside WSL:
+From a clone inside WSL, run the same installer through Windows:
 
 ```bash
 powershell.exe -ExecutionPolicy Bypass -File "$(wslpath -w install.ps1)"
 ```
 
-Then follow steps 4 and 5 above.
+Then continue with steps 4 and 5 above.
 
-### What the installer does
+### What the installer changes
 
-- Copies the plugin to `%APPDATA%\Elgato\StreamDeck\Plugins` and **restarts the Stream Deck app**.
-- Adds a hook to your Claude Code settings (`~/.claude/settings.json`) on Windows and, if WSL is
-  installed, in the default WSL distro. Your existing settings are kept, and a backup is written to
-  `settings.json.bak-streamdeck` first.
-- Creates `%USERPROFILE%\.claude-streamdeck`, where the hook leaves events for the plugin.
+| Where | What |
+| --- | --- |
+| `%APPDATA%\Elgato\StreamDeck\Plugins` | Copies the plugin there and **restarts the Stream Deck app**. |
+| `~/.claude/settings.json` (Windows, and the default WSL distro) | Adds a hook entry per event. Existing settings are kept; a backup is saved as `settings.json.bak-streamdeck`. |
+| `~/.claude/streamdeck-hook.sh` | The hook script itself. |
+| `%USERPROFILE%\.claude-streamdeck` | Event drop folder, log and state file. |
 
-Use `install.ps1 -NoHooks` to install only the plugin.
+Pass `-NoHooks` to install only the plugin.
 
 ### Uninstall
 
-Double-click `Uninstall.cmd` from the package, or run `install.ps1 -Uninstall`. This removes the
+Double-click `Uninstall.cmd` from the package, or run `install.ps1 -Uninstall`. Both remove the
 plugin and the hooks. Delete `%USERPROFILE%\.claude-streamdeck` to remove the log and state file.
 
-## Using it
+## Usage
 
-- **How many keys?** As many as the agents you want to see at once. A row of four is a good start.
-  Keys are filled in reading order (left to right, top to bottom).
-- **Which agents get a key?** Sessions that are working, waiting or finished-and-unseen, each
-  followed by its running subagents. Sessions that are open but idle take no key.
-- **Clearing green.** Press the green key, or send the session a new prompt. An unseen green key
-  expires on its own after 4 hours.
-- **Terminal sessions.** The plugin remembers the window you typed your prompt in and focuses that
-  window when you press the key. It cannot switch tabs inside a terminal. Sessions without a title
-  are labelled with their folder name.
+**How many keys?** As many agents as you want to see at once; a row of four is a good start.
+Keys are filled in reading order, left to right and top to bottom.
+
+**Which agents get a key?** Sessions that are working, waiting, or finished and not yet seen, each
+followed by its running subagents. Sessions that are open but idle take no key.
+
+**Clearing a green key.** Press it, or send that session a new prompt. An unseen green key expires
+by itself after 4 hours. A finished subagent stays green for 6 seconds, then frees its key.
+
+**Labels.** A session is labelled with the keywords of its title (`Fix login bug` / `auth module`).
+Until it has a title, a desktop session says `Claude` and a terminal session shows its folder name.
+A working subagent shows its type, last tool and running time (`Explore` / `Read 0:42`).
+
+**Terminal sessions.** The plugin remembers the window you typed your prompt in, and focuses that
+window when you press the key. It cannot switch tabs inside a terminal.
 
 ## How it works
 
-```
-Claude Code hook  ──►  %USERPROFILE%\.claude-streamdeck\events\*.json  ──►  ClaudeAgents.exe  ──►  Stream Deck
-   (bash)                 one tiny file per event                            polls, draws keys      (WebSocket)
+```mermaid
+flowchart LR
+    A["Claude Code<br>(desktop app or terminal)"] -- "hook on each event" --> B["streamdeck-hook.sh"]
+    B -- "one small JSON file" --> C[("~/.claude-streamdeck/events")]
+    C -- "polled 4× per second" --> D["ClaudeAgents.exe"]
+    D -- "key images over WebSocket" --> E["Stream Deck"]
+    E -- "key press" --> D
+    D -- "focus window" --> A
 ```
 
-- [`hooks/streamdeck-hook.sh`](hooks/streamdeck-hook.sh) is registered for the Claude Code events
-  `SessionStart`, `UserPromptSubmit`, `PostToolUse`, `PermissionRequest`, `Notification`, `Stop`,
-  `SubagentStart`, `SubagentStop` and `SessionEnd`. It writes the event name, session id, folder,
-  session title, tool name, subagent type and (for notifications) the notification text to a small
-  file. It never writes prompts, tool input or tool output, and it opens no network connection.
-- [`src/Plugin.cs`](src/Plugin.cs) turns those events into agent state and assigns agents to keys.
-- [`src/Render.cs`](src/Render.cs) draws the 144×144 key images, about 12 frames a second while animating.
-- [`src/Focus.cs`](src/Focus.cs) finds and focuses the Claude app or the terminal window.
+| Part | Role |
+| --- | --- |
+| [`hooks/streamdeck-hook.sh`](hooks/streamdeck-hook.sh) | Runs on `SessionStart`, `UserPromptSubmit`, `PostToolUse`, `PermissionRequest`, `Notification`, `Stop`, `SubagentStart`, `SubagentStop` and `SessionEnd`. |
+| [`src/Plugin.cs`](src/Plugin.cs) | Turns events into agent state and assigns agents to keys. |
+| [`src/Render.cs`](src/Render.cs) | Draws the 144×144 key images, about 12 frames a second while animating. |
+| [`src/Focus.cs`](src/Focus.cs) | Finds and focuses the Claude app or the terminal window. |
+
+### Privacy
+
+The hook records only the event name, session id, working folder, session title, tool name,
+subagent type and, for notifications, the notification text. It never records prompts, tool input
+or tool output. Everything stays in local files on your PC; nothing is sent over the network.
 
 ## Troubleshooting
 
-| Problem | Check |
+| Problem | What to check |
 | --- | --- |
 | The **Claude Agents** category is missing | Restart the Stream Deck app. Look for errors in `%APPDATA%\Elgato\StreamDeck\logs\StreamDeck.log`. |
-| Keys never leave the logo | Claude reads hooks when a session starts: restart the session. Confirm `~/.claude/settings.json` contains `streamdeck-hook`. On Windows the hook needs `bash` (Git for Windows). |
+| Keys never leave the logo | Claude reads hooks when a session starts, so restart the session. Check that `~/.claude/settings.json` contains `streamdeck-hook`. On Windows the hook needs `bash` (Git for Windows). |
 | WSL sessions are not shown | Run `bash hooks/install-hooks.sh` inside the distro. The installer only covers the default distro. |
-| A key stays on "working" | The session ended without telling the plugin (for example it was killed). It clears after 60 minutes without activity. |
-| Pressing a key does not bring the window forward | Windows sometimes blocks focus changes; the taskbar button flashes instead. Press again. |
+| A key stays on "working" | The session ended without telling the plugin, for example it was killed. It clears after 60 minutes without activity. |
+| Pressing a key does not bring the window forward | Windows sometimes blocks focus changes and flashes the taskbar button instead. Press again. |
 
-The plugin logs to `%USERPROFILE%\.claude-streamdeck\plugin.log`.
+The plugin writes a log to `%USERPROFILE%\.claude-streamdeck\plugin.log`.
 
 ## Development
 
-| Command | What it does |
+| Command | Result |
 | --- | --- |
 | `powershell -ExecutionPolicy Bypass -File build.ps1` | Compiles to `%TEMP%\claude-agents-build` and prints the folder. |
-| `ClaudeAgents.exe --preview out.png` | Renders the sheet of all key states shown above, no device needed. |
-| `./package.sh` (WSL) | Builds `dist/ClaudeAgents-StreamDeck-<version>.zip` for a release; the version comes from `manifest.json`. |
-| `python3 tools/gen_logo.py icon.svg > src/Logo.cs` | Regenerates the logo outline from an SVG. |
+| `ClaudeAgents.exe --preview out.png` | Renders the sheet of all key states, no device needed. |
+| `ClaudeAgents.exe --strip out.png` | Renders the row of keys at the top of this page. |
+| `./package.sh` (WSL) | Builds `dist/ClaudeAgents-StreamDeck-<version>.zip`; the version comes from `manifest.json`. |
+| `python3 tools/gen_logo.py icon.svg > src/Logo.cs` | Regenerates the key logo outline from an SVG. |
 
-The code targets .NET Framework 4.x and C# 5, so that the compiler built into every Windows
+The code targets .NET Framework 4.x and C# 5 on purpose, so the compiler built into every Windows
 installation can build it. Timeouts are constants at the top of `Program` in `src/Plugin.cs`.
+
+```
+├── src/              plugin source (C#)
+├── hooks/            Claude Code hook and its WSL installer
+├── plugin/           Stream Deck manifest
+├── tools/            logo generator
+├── docs/             images used on this page
+├── build.ps1         compile
+├── install.ps1       build, install, register hooks
+└── package.sh        build the release zip
+```
+
+### Contributing
+
+Issues and pull requests are welcome. Please describe what you changed and how you tested it, and
+include a `--preview` render if you touched the key drawing.
 
 ## Limitations
 
 - Windows only.
+- A key press focuses a window, not a specific session, terminal tab or subagent inside it.
 - The amber "waiting" state depends on Claude Code reporting permission prompts through its hooks.
-- A key press focuses a window, not a specific session, tab or subagent inside it.
 - Labels come from the session title Claude generates, so they are only as descriptive as that title.
 
 ## Disclaimer
 
-This is an unofficial, community project. It is not affiliated with, endorsed by or supported by
+This is an unofficial community project. It is not affiliated with, endorsed by or supported by
 Anthropic or Elgato. "Claude" and the Claude logo are trademarks of Anthropic; "Stream Deck" is a
-trademark of Corsair. The logo is used here only to identify the product the keys refer to.
+trademark of Corsair. The Claude logo appears on the keys only to identify the product they refer to.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © Bartosz Sroka
