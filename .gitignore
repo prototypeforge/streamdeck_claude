@@ -1,0 +1,13 @@
+# build output
+dist/
+*.exe
+*.pdb
+bin/
+obj/
+
+# local tooling
+.claude/
+.vs/
+.vscode/
+*.bak-streamdeck
+*.log
