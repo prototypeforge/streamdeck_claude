@@ -76,8 +76,13 @@ keys, the last key counts the rest.
 
 1. Download the latest `ClaudeAgents-StreamDeck-<version>.zip` from
    [Releases](https://github.com/prototypeforge/streamdeck_claude/releases/latest).
-2. Right-click the zip → **Properties** → tick **Unblock**, then unzip it anywhere.
-   The plugin is not code-signed, so Windows would otherwise warn about it.
+2. Right-click the zip → **Properties** → tick **Unblock**. Then unzip it into a
+   normal folder where you keep applications — **not `Downloads` or a temporary
+   location** — and run the installer from there.
+   The plugin is not code-signed, so Windows would otherwise warn about it. Some
+   antivirus/EDR tools (e.g. Palo Alto **Cortex XDR**) also apply stricter heuristics
+   to executables launched from `Downloads`/`%TEMP%` and may flag the freshly built
+   `ClaudeAgents.exe`; running from a stable app folder avoids that.
 3. Double-click **`Install.cmd`**.
 4. Restart any Claude sessions that are already open.
 5. In the Stream Deck app, open the **Claude Agents** category and drag **Claude Agent** onto as
@@ -169,6 +174,8 @@ or tool output. Everything stays in local files on your PC; nothing is sent over
 | WSL sessions are not shown | Run `bash hooks/install-hooks.sh` inside the distro. The installer only covers the default distro. |
 | A key stays on "working" | The session ended without telling the plugin, for example it was killed. It clears after 60 minutes without activity. |
 | Pressing a key does not bring the window forward | Windows sometimes blocks focus changes and flashes the taskbar button instead. Press again. |
+| Antivirus/EDR blocks `ClaudeAgents.exe` ("suspicious executable") | The exe is unsigned and compiled on your PC, so heuristics are touchy about temporary locations. Unzip and run the installer from a permanent app folder, not `Downloads`/`%TEMP%`. If it still fires, have IT allow it by its SHA-256. |
+
 
 The plugin writes a log to `%USERPROFILE%\.claude-streamdeck\plugin.log`.
 
